@@ -1,0 +1,578 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhytoVexar - Advanced Agricultural Innovation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #1a7e3f;
+  --primary-dark: #0f5a2d;
+  --accent: #4ade80;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --bg-light: #f8f9fa;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+  background: #ffffff;
+  color: var(--text-primary);
+}
+#canvas-container {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  background: linear-gradient(135deg, #0f5a2d 0%, #1a7e3f 50%, #0f5a2d 100%);
+  overflow: hidden;
+}
+.nav-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(15, 90, 45, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 2px;
+}
+.logo span {
+  color: var(--accent);
+}
+nav {
+  display: flex;
+  gap: 2.5rem;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  position: relative;
+  transition: var(--transition);
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: var(--transition);
+}
+nav a:hover::after {
+  width: 100%;
+}
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 10;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 0.5s forwards;
+}
+.hero-text h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.hero-text p {
+  font-size: 1.25rem;
+  color: #e0e0e0;
+  margin-bottom: 2rem;
+  max-width: 600px;
+}
+.cta-button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--primary-dark);
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 8px 25px rgba(74, 222, 128, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(74, 222, 128, 0.4);
+}
+.cta-button:active::before {
+  width: 300px;
+  height: 300px;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -30%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+.section {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-title {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--primary);
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: var(--accent);
+}
+.section-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 3rem 0;
+}
+.feature-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid #e0e0e0;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--accent) 0%, #34d399 100%);
+  opacity: 0;
+  transition: var(--transition);
+  z-index: -1;
+}
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(26, 126, 63, 0.15);
+  border-color: transparent;
+}
+.feature-card:hover::before {
+  top: 0;
+  opacity: 0.05;
+}
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent) 0%, #34d399 100%);
+  border-radius: 12px;
+  color: white;
+}
+.feature-card h3 {
+  font-size: 1.3rem;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+.feature-card p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  margin: 3rem 0;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-radius: 16px;
+}
+.stat {
+  text-align: center;
+  color: white;
+}
+.stat-number {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.stat-label {
+  font-size: 0.95rem;
+  color: #d0d0d0;
+  font-weight: 500;
+}
+.services-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+.service-item {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  transition: var(--transition);
+}
+.service-item::after {
+  content: '';
+  position: absolute;
+  right: -50px;
+  top: -50px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0;
+  transition: var(--transition);
+}
+.service-item:hover {
+  box-shadow: 0 15px 35px rgba(26, 126, 63, 0.12);
+  transform: translateX(5px);
+}
+.service-item:hover::after {
+  opacity: 0.1;
+}
+.service-item h3 {
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.service-item p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.about-text h2 {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+.about-text p {
+  color: var(--text-secondary);
+  margin-bottom: 1.2rem;
+  line-height: 1.9;
+  font-size: 1rem;
+}
+.about-visual {
+  position: relative;
+  height: 350px;
+  background: linear-gradient(135deg, var(--accent) 0%, #34d399 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 5rem;
+  box-shadow: 0 20px 50px rgba(26, 126, 63, 0.2);
+}
+footer {
+  background: var(--primary-dark);
+  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  text-align: left;
+}
+.footer-section h4 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.footer-section a {
+  color: #d0d0d0;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.5rem;
+  transition: var(--transition);
+}
+.footer-section a:hover {
+  color: var(--accent);
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 2rem;
+  color: #a0a0a0;
+}
+@media (max-width: 768px) {
+  .hero-text h1 { font-size: 2rem; }
+  nav { gap: 1rem; font-size: 0.85rem; }
+  .about-content { grid-template-columns: 1fr; }
+  .footer-grid { text-align: center; }
+  .section { padding: 3rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="nav-header">
+  <div class="logo">Phyto<span>Vexar</span></div>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<div id="canvas-container">
+  <div class="hero-text">
+    <h1>Next Generation Agronomy</h1>
+    <p>Revolutionary agricultural solutions powered by AI and advanced analytics</p>
+    <button class="cta-button" onclick="sendPrompt('Tell me about PhytoVexar services')">Explore Solutions</button>
+  </div>
+</div>
+
+<section class="section" id="features">
+  <h2 class="section-title">Why PhytoVexar</h2>
+  <p class="section-subtitle">Cutting-edge technology meets agricultural expertise</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🧬</div>
+      <h3>Precision Genetics</h3>
+      <p>Advanced genetic analysis and crop selection for optimal yield and resilience</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>AI-Powered Analytics</h3>
+      <p>Machine learning models predict crop performance with 98% accuracy</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📡</div>
+      <h3>IoT Integration</h3>
+      <p>Real-time soil and weather monitoring with satellite imagery analysis</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <h3>Sustainable Farming</h3>
+      <p>Eco-friendly practices that maximize yields while protecting the environment</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Data Intelligence</h3>
+      <p>Comprehensive dashboards with actionable insights and predictive models</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Precision Application</h3>
+      <p>Automated optimization of fertilizer, pesticide, and irrigation distribution</p>
+    </div>
+  </div>
+
+  <div class="stats-container">
+    <div class="stat">
+      <div class="stat-number">850+</div>
+      <div class="stat-label">Farms Connected</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">42M</div>
+      <div class="stat-label">Data Points Daily</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Prediction Accuracy</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">35%</div>
+      <div class="stat-label">Avg Yield Increase</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2 class="section-title">Our Vision</h2>
+  <div class="about-content">
+    <div class="about-text">
+      <h2>Transforming Agriculture Through Innovation</h2>
+      <p>PhytoVexar is revolutionizing the agricultural industry with cutting-edge technology that empowers farmers to make data-driven decisions.</p>
+      <p>Our platform combines artificial intelligence, IoT sensors, and agronomic expertise to deliver unprecedented insights into crop health, soil conditions, and environmental factors.</p>
+      <p>We're committed to building a sustainable future where technology and nature work in harmony, enabling farmers to achieve higher yields with reduced resource consumption.</p>
+    </div>
+    <div class="about-visual">🌾</div>
+  </div>
+</section>
+
+<section class="section services-section" id="services">
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-subtitle">Comprehensive solutions for modern farming</p>
+  
+  <div class="service-item">
+    <h3>🧪 Advanced Soil Analysis</h3>
+    <p>Real-time soil health monitoring with nutrient profiling, pH analysis, and microbial ecosystem evaluation. Get personalized fertilizer recommendations based on your soil's unique composition.</p>
+  </div>
+
+  <div class="service-item">
+    <h3>🛰️ Satellite Crop Monitoring</h3>
+    <p>High-resolution satellite imagery combined with AI analysis to detect crop stress, disease patterns, and growth anomalies before they impact yield.</p>
+  </div>
+
+  <div class="service-item">
+    <h3>💧 Smart Irrigation Management</h3>
+    <p>Automated irrigation scheduling based on real-time soil moisture, weather forecasts, and crop water requirements. Reduce water usage by up to 40% while improving yields.</p>
+  </div>
+
+  <div class="service-item">
+    <h3>🌾 Predictive Yield Forecasting</h3>
+    <p>AI-powered prediction models that forecast harvest outcomes weeks in advance, helping you plan harvest logistics and marketing strategies.</p>
+  </div>
+
+  <div class="service-item">
+    <h3>🐛 Integrated Pest Management</h3>
+    <p>Real-time pest detection using field sensors and image analysis. Receive targeted alerts with precise application guidance for pesticides.</p>
+  </div>
+
+  <div class="service-item">
+    <h3>📚 Expert Consultation</h3>
+    <p>Direct access to agronomic experts for crop planning, variety selection, and optimization strategies tailored to your specific conditions.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-section">
+      <h4>PhytoVexar</h4>
+      <p style="color: #d0d0d0; font-size: 0.95rem;">Leading the agricultural revolution through AI and precision technology</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="#features">Features</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact Info</h4>
+      <a href="mailto:info@phytovexar.com">info@phytovexar.com</a>
+      <a href="tel:+21355555555">+213 (555) 555-555</a>
+      <a href="#">Algiers, Algeria</a>
+    </div>
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <a href="#">LinkedIn</a>
+      <a href="#">Twitter</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 PhytoVexar. All rights reserved. | Innovating Agriculture for a Sustainable Tomorrow</p>
+  </div>
+</footer>
+
+<script>
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 700, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+const container = document.getElementById('canvas-container');
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setClearColor(0x000000, 0);
+container.appendChild(renderer.domElement);
+
+const geometry = new THREE.IcosahedronGeometry(2, 4);
+const material = new THREE.MeshPhongMaterial({
+  color: 0x4ade80,
+  emissive: 0x2d5a2d,
+  wireframe: false,
+  shininess: 100
+});
+const sphere = new THREE.Mesh(geometry, material);
+scene.add(sphere);
+
+const light1 = new THREE.DirectionalLight(0xffffff, 1.2);
+light1.position.set(5, 5, 7);
+scene.add(light1);
+
+const light2 = new THREE.DirectionalLight(0x4ade80, 0.6);
+light2.position.set(-5, -3, 5);
+scene.add(light2);
+
+const ambientLight = new THREE.AmbientLight(0x1a7e3f, 0.8);
+scene.add(ambientLight);
+
+camera.position.z = 5;
+
+function animate() {
+  requestAnimationFrame(animate);
+  sphere.rotation.x += 0.003;
+  sphere.rotation.y += 0.005;
+  sphere.position.y = Math.sin(Date.now() * 0.0005) * 0.5;
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+  renderer.setSize(width, height);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+});
+</script>
+
+</body>
+</html>
